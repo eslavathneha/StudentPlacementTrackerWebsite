@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Placement Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-container">
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-icon">P</div>
+            <div><h2>PlaceTrack</h2><small>Student Portal</small></div>
+        </div>
+
+        <p class="menu-heading">MENU</p>
+        <nav>
+            <a href="#dashboard" class="nav-link active" data-page="dashboard">▦ Dashboard</a>
+            <a href="#applications" class="nav-link" data-page="applications">▤ Applications</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">S</div>
+                <div><strong>Student</strong><small>Placement Tracker</small></div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">☰</button>
+                <div>
+                    <h1 id="page-title">Dashboard</h1>
+                    <p>Track your placement journey.</p>
+                </div>
+            </div>
+            <button class="primary-btn" id="open-modal-btn">+ Add Application</button>
+        </header>
+
+        <section id="dashboard" class="page-section">
+            <div class="welcome">
+                <div>
+                    <h2>Welcome back! 👋</h2>
+                    <p>Here's an overview of your job applications.</p>
+                </div>
+                <span class="welcome-icon">🎓</span>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>Total Applications</span><h2 id="total-count">0</h2>
+                    <small>All applications</small>
+                </div>
+                <div class="stat-card">
+                    <span>Applied</span><h2 id="applied-count">0</h2>
+                    <small>Applications submitted</small>
+                </div>
+                <div class="stat-card">
+                    <span>Interviews</span><h2 id="interview-count">0</h2>
+                    <small>Interview opportunities</small>
+                </div>
+                <div class="stat-card">
+                    <span>Selected</span><h2 id="selected-count">0</h2>
+                    <small>Successful applications</small>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="panel">
+                    <h2>Application Status</h2>
+                    <p class="muted">Distribution of your applications.</p>
+                    <div class="chart-area">
+                        <div class="donut-chart" id="donut-chart">
+                            <div class="donut-center">
+                                <strong id="chart-total">0</strong>
+                                <span>Applications</span>
+                            </div>
+                        </div>
+                        <div class="chart-legend" id="chart-legend"></div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2>Status Overview</h2>
+                    <p class="muted">Your application progress.</p>
+                    <div id="status-overview" class="status-overview"></div>
+                </div>
+            </div>
+
+            <div class="panel recent-panel">
+                <div class="panel-heading">
+                    <div><h2>Recent Applications</h2><p class="muted">Your latest job applications.</p></div>
+                    <button class="text-btn" id="view-all-btn">View all →</button>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead><tr><th>Company</th><th>Job Role</th><th>Date</th><th>Status</th></tr></thead>
+                        <tbody id="recent-table"></tbody>
+                    </table>
+                </div>
+                <p id="recent-empty" class="empty-message">No applications yet.</p>
+            </div>
+        </section>
+
+        <section id="applications" class="page-section">
+            <div class="section-heading">
+                <div><h2>My Applications</h2><p>Manage and track all your job applications.</p></div>
+                <button class="secondary-btn" id="export-btn">↓ Export CSV</button>
+            </div>
+
+            <div class="panel">
+                <div class="toolbar">
+                    <input type="search" id="search-input" placeholder="Search company or job role...">
+                    <select id="status-filter">
+                        <option value="All">All Statuses</option>
+                        <option value="Applied">Applied</option>
+                        <option value="Interview">Interview</option>
+                        <option value="Selected">Selected</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+                    <select id="sort-select">
+                        <option value="newest">Newest first</option>
+                        <option value="oldest">Oldest first</option>
+                        <option value="company-asc">Company A–Z</option>
+                        <option value="company-desc">Company Z–A</option>
+                        <option value="status">Status</option>
+                    </select>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr><th>Company</th><th>Job Role</th><th>Applied Date</th><th>Status</th><th>Actions</th></tr>
+                        </thead>
+                        <tbody id="application-table"></tbody>
+                    </table>
+                </div>
+                <p id="empty-message" class="empty-message">No applications found. Add your first application!</p>
+                <div class="table-footer" id="table-count"></div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- Add/Edit modal -->
+<div class="modal-overlay" id="application-modal">
+    <div class="modal">
+        <div class="modal-header">
+            <div><h2 id="modal-title">Add Application</h2><p>Enter your job application details.</p></div>
+            <button class="close-btn" id="close-modal-btn" type="button">×</button>
+        </div>
+        <form id="application-form">
+            <label for="company">Company Name</label>
+            <input type="text" id="company" required maxlength="80" placeholder="Example: TCS">
+
+            <label for="role">Job Role</label>
+            <input type="text" id="role" required maxlength="80" placeholder="Example: Java Developer">
+
+            <label for="date">Application Date</label>
+            <input type="date" id="date" required>
+
+            <label for="status">Application Status</label>
+            <select id="status" required>
+                <option value="Applied">Applied</option>
+                <option value="Interview">Interview</option>
+                <option value="Selected">Selected</option>
+                <option value="Rejected">Rejected</option>
+            </select>
+
+            <div class="modal-actions">
+                <button type="button" class="secondary-btn" id="cancel-btn">Cancel</button>
+                <button type="submit" class="primary-btn">Save Application</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Details modal -->
+<div class="modal-overlay" id="details-modal">
+    <div class="modal">
+        <div class="modal-header">
+            <div><h2>Application Details</h2><p>Complete application information.</p></div>
+            <button class="close-btn" data-close="details-modal" type="button">×</button>
+        </div>
+        <div id="details-content" class="details-content"></div>
+        <div class="modal-actions">
+            <button class="secondary-btn" data-close="details-modal" type="button">Close</button>
+            <button class="primary-btn" id="details-history-btn" type="button">View History</button>
+        </div>
+    </div>
+</div>
+
+<!-- History modal -->
+<div class="modal-overlay" id="history-modal">
+    <div class="modal">
+        <div class="modal-header">
+            <div><h2>Status History</h2><p>Track changes to this application.</p></div>
+            <button class="close-btn" data-close="history-modal" type="button">×</button>
+        </div>
+        <div id="history-content" class="history-list"></div>
+        <div class="modal-actions">
+            <button class="secondary-btn" data-close="history-modal" type="button">Close</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
